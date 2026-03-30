@@ -1,0 +1,54 @@
+<section class="auth-shell">
+  <div class="auth-card">
+    <p class="eyebrow">Compte</p>
+    <h1>Mettre à jour votre profil</h1>
+    <p class="auth-intro">Modifiez vos informations et sécurisez votre accès à la boutique.</p>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "auth-form" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="auth-field">
+        <%= f.label :name, "Nom" %>
+        <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, autocomplete: "email" %>
+      </div>
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <p class="auth-hint">En attente de confirmation pour <%= resource.unconfirmed_email %></p>
+      <% end %>
+
+      <div class="auth-field">
+        <%= f.label :password, "Nouveau mot de passe" %>
+        <%= f.password_field :password, autocomplete: "new-password" %>
+        <p class="auth-hint">Laissez vide si vous ne souhaitez pas le changer.</p>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :password_confirmation, "Confirmation du mot de passe" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :current_password, "Mot de passe actuel" %>
+        <%= f.password_field :current_password, autocomplete: "current-password" %>
+        <p class="auth-hint">Requis pour confirmer vos changements.</p>
+      </div>
+
+      <%= f.submit "Enregistrer les modifications", class: "auth-submit" %>
+    <% end %>
+
+    <div class="auth-danger">
+      <h2>Supprimer le compte</h2>
+      <p>Cette action est irréversible.</p>
+      <%= button_to "Supprimer mon compte", registration_path(resource_name), data: { turbo_confirm: "Confirmer la suppression du compte ?" }, method: :delete, class: "auth-submit danger-button" %>
+    </div>
+
+    <div class="auth-links">
+      <%= link_to "Retour à la boutique", root_path %>
+    </div>
+  </div>
+</section>

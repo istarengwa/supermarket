@@ -1,0 +1,71 @@
+<div class="admin-overlay" data-shell-target="adminOverlay" data-action="click->shell#closeAdmin"></div>
+
+<section class="admin-panel" data-shell-target="adminPanel" data-controller="tabs" data-tabs-active-value="orders" aria-label="Administration">
+  <div class="admin-header">
+    <h2>⚙️ Panel Administrateur</h2>
+    <button class="close-admin" type="button" data-action="shell#closeAdmin">✕</button>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="admin-tab" type="button" data-tabs-target="button" data-tabs-tab-value="orders" data-action="tabs#show">📦 Commandes</button>
+    <button class="admin-tab" type="button" data-tabs-target="button" data-tabs-tab-value="stats" data-action="tabs#show">📊 Statistiques</button>
+  </div>
+
+  <div class="admin-content">
+    <section class="admin-section" data-tabs-target="panel" data-tabs-panel-value="orders">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>N° Commande</th>
+            <th>Date</th>
+            <th>Client</th>
+            <th>Articles</th>
+            <th>Total</th>
+            <th>Statut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.each do |order| %>
+            <tr>
+              <td><strong><%= order.reference_code %></strong></td>
+              <td><%= l(order.created_at.to_date) %></td>
+              <td><%= order.customer_name %></td>
+              <td><%= order.items_count %> article(s)</td>
+              <td><%= eur(order.total_cents) %></td>
+              <td><span class="status-badge <%= order_status_class(order) %>"><%= order.status_label %></span></td>
+              <td>
+                <% if order.delivered? || order.cancelled? %>
+                  <button class="action-btn" type="button" disabled>✓ Terminé</button>
+                <% else %>
+                  <%= button_to "▶ Avancer", advance_admin_order_path(order), method: :patch, params: { open_admin: true }, class: "action-btn" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="admin-section" data-tabs-target="panel" data-tabs-panel-value="stats">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-value"><%= stats[:orders] %></div>
+          <div class="stat-label">Commandes totales</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-value"><%= eur(stats[:revenue_cents]) %></div>
+          <div class="stat-label">Chiffre d'affaires</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-value"><%= stats[:products_sold] %></div>
+          <div class="stat-label">Produits vendus</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-value"><%= stats[:customers] %></div>
+          <div class="stat-label">Clients uniques</div>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>

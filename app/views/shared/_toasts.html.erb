@@ -1,0 +1,8 @@
+<div class="toast-container">
+  <% flash.each do |name, message| %>
+    <div class="toast <%= toast_kind(name) %>" data-controller="toast">
+      <span class="toast-icon"><%= name.to_s == "notice" ? "✓" : "✕" %></span>
+      <span><%= message %></span>
+    </div>
+  <% end %>
+</div>

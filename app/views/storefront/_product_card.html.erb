@@ -1,0 +1,19 @@
+<article class="product-card">
+  <div class="product-image">
+    <% if product.badge.present? %>
+      <span class="product-badge"><%= product.badge %></span>
+    <% end %>
+    <span aria-hidden="true"><%= product.emoji %></span>
+  </div>
+
+  <div class="product-info">
+    <p class="product-category"><%= product.category_label %></p>
+    <h3 class="product-title"><%= product.name %></h3>
+    <p class="product-description"><%= product.description %></p>
+
+    <div class="product-footer">
+      <span class="product-price"><%= eur(product.price_cents) %></span>
+      <%= button_to "Ajouter", cart_items_path(product_id: product.id), class: "add-to-cart" %>
+    </div>
+  </div>
+</article>

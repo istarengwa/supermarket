@@ -1,0 +1,111 @@
+<% content_for :title, "Verdant Market" %>
+
+<main
+  class="storefront"
+  data-controller="shell"
+  data-shell-cart-open-value="<%= cart_open? %>"
+  data-shell-admin-open-value="<%= admin_panel_open? %>"
+>
+  <header class="site-header">
+    <nav class="site-nav">
+      <%= link_to root_path, class: "logo" do %>
+        Verdant Market
+      <% end %>
+
+      <div class="nav-links">
+        <a href="#products">Produits</a>
+        <a href="#about">À propos</a>
+
+        <% if current_user&.admin? %>
+          <button class="admin-btn" type="button" data-action="shell#openAdmin">⚙️ Admin</button>
+        <% end %>
+
+        <button class="cart-btn" type="button" data-action="shell#openCart">
+          🛒 Panier (<span><%= current_cart.count %></span>)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">E-boutique solarpunk</p>
+      <h1>Objets Curieux & Essentiels</h1>
+      <p>
+        Découvrez notre collection unique d'arbres à chat artisanaux, flippers vintage,
+        cartes à collectionner et lampes à huile élégantes. Un commerce conscient
+        pour un futur radieux.
+      </p>
+      <div class="hero-actions">
+        <a class="hero-link primary" href="#products">Explorer la collection</a>
+        <% if user_signed_in? %>
+          <span class="hero-link subtle">Connecté en tant que <strong><%= current_user.name %></strong></span>
+        <% else %>
+          <%= link_to "Créer un compte", new_user_registration_path, class: "hero-link subtle" %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="filters-shell">
+    <%= form_with url: root_path, method: :get, class: "filters-section", data: { controller: "filters" } do |form| %>
+      <div class="filter-group">
+        <%= form.label :category, "Catégorie" %>
+        <%= form.select :category,
+                        options_for_select([["Toutes les catégories", ""], ["Arbres à Chat", "arbre_chat"], ["Flippers", "flipper"], ["Cartes à Collectionner", "cartes"], ["Lampes à Huile", "lampe"]], current_category),
+                        {},
+                        data: { action: "change->filters#submit" } %>
+      </div>
+
+      <div class="filter-group">
+        <%= form.label :sort, "Trier par" %>
+        <%= form.select :sort,
+                        options_for_select([["Par défaut", "default"], ["Prix croissant", "price-asc"], ["Prix décroissant", "price-desc"], ["Nom A-Z", "name"]], current_sort),
+                        {},
+                        data: { action: "change->filters#submit" } %>
+      </div>
+
+      <div class="filter-group">
+        <label>Prix</label>
+        <div class="price-range">
+          <%= form.number_field :min_price, value: current_min_price, min: 0, placeholder: "Min €", data: { action: "input->filters#submit" } %>
+          <span>-</span>
+          <%= form.number_field :max_price, value: current_max_price, min: 0, placeholder: "Max €", data: { action: "input->filters#submit" } %>
+        </div>
+      </div>
+
+      <%= link_to "Réinitialiser", root_path, class: "reset-filters" %>
+    <% end %>
+  </section>
+
+  <section class="products-container" id="products">
+    <% if @products.any? %>
+      <div class="products-grid">
+        <%= render partial: "product_card", collection: @products, as: :product %>
+      </div>
+    <% else %>
+      <div class="no-results">
+        <div class="no-results-icon">🔍</div>
+        <p>Aucun produit ne correspond à vos critères</p>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="about-card">
+      <p class="eyebrow">Pensée mobile-first</p>
+      <h2>Une boutique pensée pour le pouce, la vitrine et la conversion.</h2>
+      <p>
+        Le catalogue, le panier coulissant, l'administration et le paiement ont été reconstruits
+        en Rails autour de vraies données persistées, d'une authentification Devise et d'un
+        checkout Stripe prêt à être configuré.
+      </p>
+    </div>
+  </section>
+
+  <%= render "cart_sidebar" %>
+
+  <% if current_user&.admin? %>
+    <%= render "admin_panel", orders: @admin_orders, stats: @admin_stats %>
+  <% end %>
+</main>

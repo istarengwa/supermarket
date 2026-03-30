@@ -1,0 +1,24 @@
+<% content_for :title, "Commande confirmée" %>
+
+<section class="checkout-success">
+  <div class="success-card">
+    <p class="eyebrow">Paiement confirmé</p>
+    <h1><%= @order.reference_code %></h1>
+    <p>Merci <strong><%= @order.customer_name %></strong>. Votre commande a bien été enregistrée et passe en préparation.</p>
+
+    <div class="success-summary">
+      <% @order.order_items.each do |item| %>
+        <div class="success-line">
+          <span><%= item.emoji %> <%= item.name %> x <%= item.quantity %></span>
+          <span><%= eur(item.total_cents) %></span>
+        </div>
+      <% end %>
+      <div class="success-line total">
+        <span>Total</span>
+        <span><%= eur(@order.total_cents) %></span>
+      </div>
+    </div>
+
+    <%= link_to "Retour à la boutique", root_path, class: "checkout-btn" %>
+  </div>
+</section>

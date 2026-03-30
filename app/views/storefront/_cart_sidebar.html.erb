@@ -1,0 +1,48 @@
+<div class="cart-overlay" data-shell-target="cartOverlay" data-action="click->shell#closeCart"></div>
+
+<aside class="cart-sidebar" data-shell-target="cartSidebar" aria-label="Panier">
+  <div class="cart-header">
+    <h2>🛒 Votre Panier</h2>
+    <button class="close-cart" type="button" data-action="shell#closeCart">✕</button>
+  </div>
+
+  <div class="cart-items">
+    <% if current_cart.empty? %>
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Votre panier est vide</p>
+      </div>
+    <% else %>
+      <% current_cart.items.each do |item| %>
+        <article class="cart-item">
+          <div class="cart-item-image"><%= item.emoji %></div>
+          <div class="cart-item-details">
+            <p class="cart-item-title"><%= item.name %></p>
+            <p class="cart-item-price"><%= eur(item.price_cents) %></p>
+            <div class="cart-item-quantity">
+              <%= button_to "−", cart_item_path(item.id), method: :patch, params: { quantity: item.quantity - 1 }, class: "qty-btn" %>
+              <span><%= item.quantity %></span>
+              <%= button_to "+", cart_item_path(item.id), method: :patch, params: { quantity: item.quantity + 1 }, class: "qty-btn" %>
+            </div>
+          </div>
+          <%= button_to "🗑️", cart_item_path(item.id), method: :delete, class: "remove-item" %>
+        </article>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span><%= eur(current_cart.total_cents) %></span>
+    </div>
+
+    <% if user_signed_in? && stripe_checkout_enabled? %>
+      <%= button_to "Passer la commande", checkout_path, class: "checkout-btn", disabled: current_cart.empty? %>
+    <% elsif user_signed_in? %>
+      <button class="checkout-btn" type="button" disabled>Configurer Stripe pour encaisser</button>
+    <% else %>
+      <%= link_to "Se connecter pour commander", new_user_session_path, class: "checkout-btn" %>
+    <% end %>
+  </div>
+</aside>

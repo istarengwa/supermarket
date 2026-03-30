@@ -1,24 +1,45 @@
-# README
+# Supermarket
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Boutique Rails mobile-first reconstruite à partir de `docs/maquette.html`.
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+- Rails 8.1
+- Devise pour l'authentification
+- Stripe Checkout pour le paiement
+- PWA via le manifeste et le service worker Rails
 
-* System dependencies
+## Démarrage
 
-* Configuration
+```bash
+bundle install
+bin/rails db:migrate db:seed
+bin/dev
+```
 
-* Database creation
+## Variables utiles
 
-* Database initialization
+```bash
+APP_HOST=localhost
+APP_PORT=3000
+APP_PROTOCOL=http
+STRIPE_SECRET_KEY=sk_test_xxx
+ADMIN_EMAIL=admin@verdant.test
+ADMIN_PASSWORD=password123
+```
 
-* How to run the test suite
+Sans `STRIPE_SECRET_KEY`, le checkout reste visible mais désactivé.
 
-* Services (job queues, cache servers, search engines, etc.)
+## Données de seed
 
-* Deployment instructions
+Les seeds créent :
 
-* ...
+- le catalogue Verdant Market issu de la maquette
+- un administrateur avec `is_admin = true`
+
+## Vérification rapide
+
+```bash
+bin/rails test
+bin/rails routes | rg 'checkout|cart_items|admin'
+```

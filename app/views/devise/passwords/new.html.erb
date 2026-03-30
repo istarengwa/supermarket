@@ -1,0 +1,22 @@
+<section class="auth-shell">
+  <div class="auth-card">
+    <p class="eyebrow">Assistance</p>
+    <h1>Réinitialiser votre mot de passe</h1>
+    <p class="auth-intro">Saisissez votre email pour recevoir un lien de réinitialisation.</p>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="auth-field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+      </div>
+
+      <%= f.submit "Envoyer le lien de réinitialisation", class: "auth-submit" %>
+    <% end %>
+
+    <div class="auth-links">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</section>
